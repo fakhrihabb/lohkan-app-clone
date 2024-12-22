@@ -1,3 +1,5 @@
+[![Build status](https://build.appcenter.ms/v0.1/apps/8b50e41c-5ac5-4713-8ba3-6c7e6e36a42b/branches/main/badge)](https://appcenter.ms)
+
 # <strong>Hi there :wave: , We are LohKan! :sparkles: </strong>
 
 ## <summary><strong>Aplikasi</strong></summary>
