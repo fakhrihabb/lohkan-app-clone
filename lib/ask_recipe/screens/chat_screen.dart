@@ -39,7 +39,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
   // Fungsi untuk mengirim pesan
   Future<void> _sendMessage(String message) async {
-    final url = 'http://10.0.2.2:8000/ask_recipe/send_chat_message/';
+    final url = 'http://marla-marlena-lohkan.pbp.cs.ui.ac.id/ask_recipe/send_chat_message/';
     
     try {
       final request = Provider.of<CookieRequest>(context, listen: false);
@@ -84,7 +84,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
   // Fungsi untuk mengambil pesan-pesan dari server
   Future<void> _fetchMessages() async {
-    final url = 'http://10.0.2.2:8000/ask_recipe/chat-messages/?group_id=${widget.groupId}';
+    final url = 'http://marla-marlena-lohkan.pbp.cs.ui.ac.id/ask_recipe/chat-messages/?group_id=${widget.groupId}';
 
     try {
       final request = Provider.of<CookieRequest>(context, listen: false);
@@ -117,7 +117,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
   // Fungsi untuk menghapus pesan
   Future<void> _deleteMessage(String messageId) async {
-    final url = 'http://10.0.2.2:8000/ask_recipe/delete_chat_message/$messageId/';
+    final url = 'http://marla-marlena-lohkan.pbp.cs.ui.ac.id/ask_recipe/delete_chat_message/$messageId/';
 
     try {
       // Ambil cookie dari CookieRequest menggunakan Provider

@@ -26,7 +26,7 @@ class _AskRecipeScreenAdminState extends State<AskRecipeScreenAdmin> {
 
   // Fungsi untuk mengambil daftar resep dari API
   Future<List<AskRecipeEntry>> _fetchRecipes(CookieRequest request) async {
-    final String apiUrl = 'http://10.0.2.2:8000/ask_recipe/json/';
+    final String apiUrl = 'http://marla-marlena-lohkan.pbp.cs.ui.ac.id/ask_recipe/json/';
 
     try {
       final response = await request.get(apiUrl);
@@ -360,7 +360,7 @@ class _AskRecipeScreenAdminState extends State<AskRecipeScreenAdmin> {
 
   // Fungsi untuk menghapus resep berdasarkan ID
   Future<void> _deleteRecipe(String recipeId) async {
-    final url = Uri.parse('http://10.0.2.2:8000/ask_recipe/delete_recipe/$recipeId/');
+    final url = Uri.parse('http://marla-marlena-lohkan.pbp.cs.ui.ac.id/ask_recipe/delete_recipe/$recipeId/');
 
     try {
       final response = await http.delete(
