@@ -368,7 +368,7 @@ class _AskRecipeScreenAdminState extends State<AskRecipeScreenAdmin> {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  elevation: 7, // Menambahkan efek bayangan
+                  elevation: 4, // Menambahkan efek bayangan
                   foregroundColor: Colors.grey[800],
                 ),
                 child: Icon(
