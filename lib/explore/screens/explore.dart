@@ -29,7 +29,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
         setState(() {
           _selectedFilter =
               _selectedFilter == type ? '' : type; // Toggle filter
-          print(_selectedFilter);
         });
       },
       child: _buildFilterButtonText(type, _selectedFilter),
