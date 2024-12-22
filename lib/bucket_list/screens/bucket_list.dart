@@ -489,7 +489,7 @@ class _BucketListScreenState extends State<BucketListScreen> {
                       onPressed: () async {
                         try {
                           final response = await request.post(
-                            'http://marla-marlena-lohkan.pbp.cs.ui.ac.id/delete-bucket-list-flutter/$bucketListId/',
+                            'http://marla-marlena-lohkan.pbp.cs.ui.ac.id/bucket-list/delete-bucket-list-flutter/$bucketListId/',
                             jsonEncode(<String, String>{
                               'delete': 'yes',
                             }),
