@@ -25,7 +25,7 @@ class _ReviewEntryFormPageState extends State<ReviewEntryFormPage> {
     });
 
     var response = await http.post(
-      Uri.parse('http://10.0.2.2:8000/add_review_ajax/'),
+      Uri.parse('http://marla-marlena-lohkan.pbp.cs.ui.ac.id/add_review_ajax/'),
       headers: {'Content-Type': 'application/json'},
       body: body,
     );
