@@ -26,7 +26,7 @@ class _AskRecipeScreenAdminState extends State<AskRecipeScreenAdmin> {
 
   // Fungsi untuk mengambil daftar resep dari API
   Future<List<AskRecipeEntry>> _fetchRecipes(CookieRequest request) async {
-    final String apiUrl = 'http://127.0.0.1:8000/ask_recipe/json/';
+    final String apiUrl = 'http://marla-marlena-lohkan.pbp.cs.ui.ac.id/ask_recipe/json/';
 
     try {
       final response = await request.get(apiUrl);
