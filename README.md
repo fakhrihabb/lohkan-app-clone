@@ -3,7 +3,7 @@
 # <strong>Hi there :wave: , We are LohKan! :sparkles: </strong>
 
 ## <summary><strong>Aplikasi</strong></summary>
-<p> Aplikasi LohKan kini dapat diunduh melalui XXXXX </p>
+<p> Aplikasi LohKan kini dapat diunduh melalui <a href ="https://github.com/C05-PBP-2023/literasea-mobile/releases">Release</a> atau melalui <a href ="">App Center</a></p>
 
 ## <summary><strong>Alur Integrasi Web dengan Aplikasi LohKan</strong></summary>
 <p> Berikut ini beberapa langkah dalam pengintegrasian django dengan flutter LohKan</br>
