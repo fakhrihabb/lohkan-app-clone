@@ -270,7 +270,8 @@ class _EditFoodFormState extends State<EditFoodForm> {
               child: DropdownMenu(
                 initialSelection: widget.food.fields.type
                     .toString()
-                    .replaceFirst('Type.', ''),
+                    .replaceFirst('Type.', '')
+                    .toUpperCase(),
                 inputDecorationTheme: InputDecorationTheme(
                   enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(5),
@@ -309,7 +310,7 @@ class _EditFoodFormState extends State<EditFoodForm> {
                     if (_formKey.currentState!.validate()) {
                       // Kirim ke Django dan tunggu respons
                       final response = await request.postJson(
-                        "http://marla-marlena-lohkan.pbp.cs.ui.ac.id/explore/edit-food-flutter/${widget.food.pk}/",
+                        "http://127.0.0.1:8000/explore/edit-food-flutter/${widget.food.pk}/",
                         jsonEncode(<String, String>{
                           'name': _name,
                           'description': _description,
