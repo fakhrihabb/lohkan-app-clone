@@ -95,7 +95,7 @@ class _AskRecipeScreenUserState extends State<AskRecipeScreenUser> {
                   ),
                 ),
                 
-                // Search bar untuk mencari resep
+                // Search Bar untuk mencari resep
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Container(
@@ -104,11 +104,11 @@ class _AskRecipeScreenUserState extends State<AskRecipeScreenUser> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: TextField(
-                      onChanged: _updateSearchQuery, // Memperbarui query pencarian
+                      onChanged: _updateSearchQuery, // Memperbarui kata kunci pencarian
                       decoration: InputDecoration(
                         hintText: 'Find Recipe',
                         hintStyle: TextStyle(
-                          color: Colors.grey[800],
+                          color: Colors.grey[900],
                           fontSize: 16,
                         ),
                         prefixIcon: Icon(
@@ -116,6 +116,8 @@ class _AskRecipeScreenUserState extends State<AskRecipeScreenUser> {
                           color: Colors.grey[680],
                         ),
                         border: InputBorder.none,
+                        enabledBorder: InputBorder.none, 
+                        focusedBorder: InputBorder.none, 
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 12,
@@ -171,8 +173,8 @@ class _AskRecipeScreenUserState extends State<AskRecipeScreenUser> {
                             instructions: recipe.fields.instructions,
                             cookingTime: recipe.fields.cookingTime,
                             servings: recipe.fields.servings,
-                            recipeId: recipeId,
-                            groupId: groupId,
+                            recipeId: recipeId, // ID resep
+                            groupId: groupId, // ID grup
                           );
                         },
                       );
@@ -214,13 +216,13 @@ class _AskRecipeScreenUserState extends State<AskRecipeScreenUser> {
           );
         },
         style: ElevatedButton.styleFrom(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12), // Sudut tombol yang melengkung
+          shape: RoundedRectangleBorder(                    
+            borderRadius: BorderRadius.circular(12), // Menambahkan border radius
           ),
-          elevation: 2, // Efek bayangan pada tombol
-          side: BorderSide(color: Colors.grey[300]!), // Warna border tombol
-          minimumSize: const Size.fromHeight(80), // Ukuran minimum tombol
+          elevation: 3, // Menambahkan efek bayangan
+          minimumSize: const Size.fromHeight(80),
           padding: const EdgeInsets.all(12),
+          foregroundColor: const Color(0xFF550000),
         ),
         child: Row(
           children: [
@@ -268,6 +270,10 @@ class _AskRecipeScreenUserState extends State<AskRecipeScreenUser> {
                   ),
                 );
               },
+              style: ElevatedButton.styleFrom(
+                elevation: 7, // Menambahkan efek bayangan
+                foregroundColor: Colors.grey[800],
+              ),
               child: Icon(
                 Icons.menu_book_rounded,
                 color: Colors.grey[700],

@@ -26,7 +26,7 @@ class _AskRecipeScreenAdminState extends State<AskRecipeScreenAdmin> {
 
   // Fungsi untuk mengambil daftar resep dari API
   Future<List<AskRecipeEntry>> _fetchRecipes(CookieRequest request) async {
-    final String apiUrl = 'http://marla-marlena-lohkan.pbp.cs.ui.ac.id/ask_recipe/json/';
+    final String apiUrl = 'http://127.0.0.1:8000/ask_recipe/json/';
 
     try {
       final response = await request.get(apiUrl);
@@ -107,7 +107,7 @@ class _AskRecipeScreenAdminState extends State<AskRecipeScreenAdmin> {
                             );
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xFF800000),
+                            backgroundColor: const Color(0xFF550000),
                             padding: EdgeInsets.zero,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(10),
@@ -138,7 +138,7 @@ class _AskRecipeScreenAdminState extends State<AskRecipeScreenAdmin> {
                       decoration: InputDecoration(
                         hintText: 'Find Recipe',
                         hintStyle: TextStyle(
-                          color: Colors.grey[800],
+                          color: Colors.grey[900],
                           fontSize: 16,
                         ),
                         prefixIcon: Icon(
@@ -146,6 +146,8 @@ class _AskRecipeScreenAdminState extends State<AskRecipeScreenAdmin> {
                           color: Colors.grey[680],
                         ),
                         border: InputBorder.none,
+                        enabledBorder: InputBorder.none, 
+                        focusedBorder: InputBorder.none, 
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
                           vertical: 12,
@@ -241,11 +243,31 @@ class _AskRecipeScreenAdminState extends State<AskRecipeScreenAdmin> {
               actions: [
                 ElevatedButton(
                   onPressed: () => Navigator.of(context).pop(false),
-                  child: const Text('Cancel'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.white,
+                    elevation: 3,
+                    shadowColor: Colors.grey[200],
+                    foregroundColor: const Color(0xFF550000),
+                  ),
+                  child: const Text(
+                    'Cancel',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
                 ),
                 ElevatedButton(
                   onPressed: () => Navigator.of(context).pop(true),
-                  child: const Text('Delete'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF550000),
+                    elevation: 3,
+                    shadowColor: Colors.grey[200],
+                  ),
+                  child: const Text(
+                    'Delete',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ),
               ],
             );
@@ -291,13 +313,13 @@ class _AskRecipeScreenAdminState extends State<AskRecipeScreenAdmin> {
             );
           },
           style: ElevatedButton.styleFrom(
-            shape: RoundedRectangleBorder(
+            shape: RoundedRectangleBorder(                    
               borderRadius: BorderRadius.circular(12), // Menambahkan border radius
             ),
-            elevation: 2, // Menambahkan efek bayangan
-            side: BorderSide(color: Colors.grey[300]!), // Warna border
+            elevation: 3, // Menambahkan efek bayangan
             minimumSize: const Size.fromHeight(80),
             padding: const EdgeInsets.all(12),
+            foregroundColor: const Color(0xFF550000),
           ),
           child: Row(
             children: [
@@ -345,6 +367,10 @@ class _AskRecipeScreenAdminState extends State<AskRecipeScreenAdmin> {
                     ),
                   );
                 },
+                style: ElevatedButton.styleFrom(
+                  elevation: 7, // Menambahkan efek bayangan
+                  foregroundColor: Colors.grey[800],
+                ),
                 child: Icon(
                   Icons.menu_book_rounded,
                   color: Colors.grey[700],
