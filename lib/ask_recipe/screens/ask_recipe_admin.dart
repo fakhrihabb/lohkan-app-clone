@@ -1,47 +1,60 @@
 import 'dart:convert';
-import 'package:http/http.dart' as http;
 import 'package:flutter/material.dart';
-import 'package:lohkan_app/ask_recipe/screens/chat.dart';
+import 'package:http/http.dart' as http;
+import 'package:lohkan_app/ask_recipe/screens/chat_screen.dart';
 import 'package:pbp_django_auth/pbp_django_auth.dart';
 import 'package:provider/provider.dart';
 import 'package:lohkan_app/ask_recipe/screens/create_recipe.dart';
-import 'package:lohkan_app/ask_recipe/models/recipe_entry.dart';
+import 'package:lohkan_app/ask_recipe/models/recipe_entry.dart'; // Import file model
 import 'package:lohkan_app/ask_recipe/screens/view_recipe.dart';
 
-class AskRecipeScreen extends StatefulWidget {
-  const AskRecipeScreen({super.key});
+// Widget untuk layar utama admin
+class AskRecipeScreenAdmin extends StatefulWidget {
+  final String username;
+  final bool isAdmin;
+  
+  // Konstruktor untuk menerima username dan status admin
+  const AskRecipeScreenAdmin({super.key, required this.username, this.isAdmin = true});
 
   @override
-  State<AskRecipeScreen> createState() => _AskRecipeScreenState();
+  State<AskRecipeScreenAdmin> createState() => _AskRecipeScreenAdminState();
 }
 
-class _AskRecipeScreenState extends State<AskRecipeScreen> {
+class _AskRecipeScreenAdminState extends State<AskRecipeScreenAdmin> {
   late Future<List<AskRecipeEntry>> _recipesFuture;
   String searchQuery = ''; // Menyimpan kata kunci pencarian
 
+  // Fungsi untuk mengambil daftar resep dari API
   Future<List<AskRecipeEntry>> _fetchRecipes(CookieRequest request) async {
-    final String apiUrl = 'http://127.0.0.1:8000/ask_recipe/json/';
+    final String apiUrl = 'http://10.0.2.2:8000/ask_recipe/json/';
 
     try {
       final response = await request.get(apiUrl);
-      if (response is List) {
-        return List<AskRecipeEntry>.from(
-            response.map((x) => AskRecipeEntry.fromJson(x)));
+
+      if (response is List<dynamic>) {
+        List<AskRecipeEntry> listRecipes = [];
+        for (var d in response) {
+          if (d != null) {
+            listRecipes.add(AskRecipeEntry.fromJson(d)); // Menambah resep ke dalam list
+          }
+        }
+        return listRecipes;
       } else {
-        throw Exception('Invalid data format');
+        throw Exception('Invalid response format: Expected a List');
       }
     } catch (e) {
-      throw Exception('Failed to load recipes: $e');
+      throw Exception('Error fetching recipes: $e'); // Menangani error saat fetch data
     }
   }
 
-  // Fungsi untuk memperbarui kata kunci pencarian dan memfilter resep
+  // Fungsi untuk memperbarui kata kunci pencarian
   void _updateSearchQuery(String query) {
     setState(() {
       searchQuery = query;
     });
   }
 
+  // Fungsi untuk merefresh daftar resep setelah menambah atau menghapus resep
   void _refreshRecipes() {
     setState(() {
       _recipesFuture = _fetchRecipes(
@@ -49,11 +62,12 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
     });
   }
 
+  // Fungsi untuk inisialisasi state dan mengambil resep ketika halaman pertama kali dibuka
   @override
   void initState() {
     super.initState();
     final request = Provider.of<CookieRequest>(context, listen: false);
-    _recipesFuture = _fetchRecipes(request);
+    _recipesFuture = _fetchRecipes(request); // Memanggil fungsi fetch untuk mendapatkan resep
   }
 
   @override
@@ -66,6 +80,7 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                // Header dengan judul dan tombol untuk menambah resep baru
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
                   child: Row(
@@ -87,7 +102,7 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
                             showDialog(
                               context: context,
                               builder: (BuildContext context) {
-                                return CreateRecipeScreen(onRecipeAdded: _refreshRecipes);
+                                return CreateRecipeScreen(onRecipeAdded: _refreshRecipes); // Dialog untuk menambah resep
                               },
                             );
                           },
@@ -102,15 +117,15 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
                           child: const Icon(
                             Icons.add_rounded,
                             color: Colors.white,
-                            size: 32, 
+                            size: 32,
                           ),
                         ),
                       ),
                     ],
                   ),
                 ),
-                
-                // Search Bar with proper placeholder
+
+                // Search Bar untuk mencari resep
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Container(
@@ -119,7 +134,7 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: TextField(
-                      onChanged: _updateSearchQuery, // Menangani perubahan teks
+                      onChanged: _updateSearchQuery, // Memperbarui kata kunci pencarian
                       decoration: InputDecoration(
                         hintText: 'Find Recipe',
                         hintStyle: TextStyle(
@@ -139,27 +154,27 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
                     ),
                   ),
                 ),
-                
+
                 const SizedBox(height: 16),
-                
-                // Recipe List
+
+                // Daftar resep yang telah difilter berdasarkan pencarian
                 Expanded(
                   child: FutureBuilder<List<AskRecipeEntry>>(
                     future: _recipesFuture,
                     builder: (context, snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
-                        return const Center(child: CircularProgressIndicator());
+                        return const Center(child: CircularProgressIndicator()); // Menampilkan loading saat menunggu data
                       }
 
                       if (snapshot.hasError) {
-                        return Center(child: Text('Error: ${snapshot.error}'));
+                        return Center(child: Text('Error: ${snapshot.error}')); // Menampilkan error jika terjadi kesalahan
                       }
 
                       if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                        return const Center(child: Text('No recipes available.'));
+                        return const Center(child: Text('No recipes available.')); // Menampilkan pesan jika tidak ada resep
                       }
 
-                      // Filter resep berdasarkan searchQuery
+                      // Memfilter resep berdasarkan kata kunci pencarian
                       final filteredRecipes = snapshot.data!
                           .where((recipe) =>
                               recipe.fields.title
@@ -168,7 +183,7 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
                           .toList();
 
                       if (filteredRecipes.isEmpty) {
-                        return const Center(child: Text('No recipes match your search.'));
+                        return const Center(child: Text('No recipes match your search.')); // Pesan jika tidak ada resep yang sesuai pencarian
                       }
 
                       return ListView.builder(
@@ -176,16 +191,18 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
                         itemCount: filteredRecipes.length,
                         itemBuilder: (context, index) {
                           final recipe = filteredRecipes[index];
-                          final String recipeId = recipe.pk; // No need to parse to int
+                          final String recipeId = recipe.pk; // ID resep
+                          final String groupId = recipe.fields.group;  // ID grup resep
 
                           return _buildRecipeGroup(
                             title: recipe.fields.title,
-                            imageUrl: "https://via.placeholder.com/50",
+                            imageUrl: recipe.fields.imageUrl,
                             ingredients: recipe.fields.ingredients,
                             instructions: recipe.fields.instructions,
                             cookingTime: recipe.fields.cookingTime,
                             servings: recipe.fields.servings,
-                            recipeId: recipeId, // Pass UUID directly as string
+                            recipeId: recipeId, // ID resep
+                            groupId: groupId, // ID grup
                           );
                         },
                       );
@@ -200,6 +217,7 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
     );
   }
 
+  // Widget untuk membangun tampilan grup resep
   Widget _buildRecipeGroup({
     required String title,
     required String imageUrl,
@@ -208,6 +226,7 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
     required int cookingTime,
     required int servings,
     required String recipeId,
+    required String groupId,
   }) {
     return Dismissible(
       key: Key(recipeId),
@@ -234,7 +253,6 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
         );
       },
       background: Container(
-     
         margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
           color: Colors.red,
@@ -255,31 +273,35 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
         ),
       ),
       onDismissed: (direction) {
-        _deleteRecipe(recipeId);
+        _deleteRecipe(recipeId); // Menghapus resep jika di swipe
       },
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         child: ElevatedButton(
           onPressed: () {
             Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                     builder: (context) => ChatScreen(title: title),
-                )
+              context,
+              MaterialPageRoute(
+                builder: (context) => ChatScreen(
+                  groupId: groupId,
+                  groupName: title,
+                  currentUserName: widget.username,
+                ),
+              ),
             );
           },
           style: ElevatedButton.styleFrom(
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12), // Rounded corners
+              borderRadius: BorderRadius.circular(12), // Menambahkan border radius
             ),
-            elevation: 2, // Shadow effect
-            side: BorderSide(color: Colors.grey[300]!), // Border color
+            elevation: 2, // Menambahkan efek bayangan
+            side: BorderSide(color: Colors.grey[300]!), // Warna border
             minimumSize: const Size.fromHeight(80),
             padding: const EdgeInsets.all(12),
           ),
           child: Row(
             children: [
-              // Recipe Image
+              // Menampilkan gambar resep
               ClipRRect(
                 borderRadius: BorderRadius.circular(25),
                 child: Image.network(
@@ -291,19 +313,19 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
               ),
               const SizedBox(width: 12),
 
-              // Recipe Title
+              // Menampilkan judul resep
               Expanded(
                 child: Text(
                   title,
                   style: const TextStyle(
-                    fontSize: 16,
+                    fontSize: 18,
                     fontWeight: FontWeight.w500,
                     color: Colors.black,
                   ),
                 ),
               ),
 
-              // Book Icon (Button)
+              // Tombol menu untuk melihat detail resep
               ElevatedButton(
                 onPressed: () {
                   Navigator.push(
@@ -317,6 +339,7 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
                         cookingTime: cookingTime,
                         servings: servings,
                         recipeId: recipeId,
+                        isAdmin: widget.isAdmin,
                         onRecipeUpdated: _refreshRecipes,
                       ),
                     ),
@@ -335,9 +358,9 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
     );
   }
 
-  // Add this method to your _AskRecipeScreenState class
+  // Fungsi untuk menghapus resep berdasarkan ID
   Future<void> _deleteRecipe(String recipeId) async {
-    final url = Uri.parse('http://127.0.0.1:8000/ask_recipe/delete_recipe/$recipeId/');
+    final url = Uri.parse('http://10.0.2.2:8000/ask_recipe/delete_recipe/$recipeId/');
 
     try {
       final response = await http.delete(
@@ -346,20 +369,20 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
       );
 
       if (response.statusCode == 200) {
-        // Check if the response is valid JSON
+        // Memeriksa apakah respons valid
         final jsonResponse = json.decode(response.body);
 
-        // Refresh the recipe list after successful deletion
+        // Merefresh daftar resep setelah penghapusan
         _refreshRecipes();
 
-        // Show a snackbar to confirm deletion
+        // Menampilkan snackbar untuk konfirmasi penghapusan
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(jsonResponse['message'])),
           );
         }
       } else {
-        // Handle the error
+        // Menangani error jika penghapusan gagal
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Failed to delete recipe')),
@@ -367,7 +390,7 @@ class _AskRecipeScreenState extends State<AskRecipeScreen> {
         }
       }
     } catch (e) {
-      // Handle any other exceptions
+      // Menangani exception lainnya
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Failed to delete recipe: $e')),

@@ -19,7 +19,7 @@ class LoginApp extends StatelessWidget {
         useMaterial3: true,
         colorScheme: ColorScheme.fromSwatch(
           primarySwatch: Colors.deepPurple,
-        ).copyWith(secondary: Colors.deepPurple[400]),
+        ).copyWith(secondary: const Color.fromARGB(255, 159, 159, 159)),
       ),
       home: const LoginPage(),
     );
@@ -116,18 +116,18 @@ class _LoginPageState extends State<LoginPage> {
                 onPressed: () async {
                   String username = _usernameController.text;
                   String password = _passwordController.text;
-
+            
                   // Proses login
                   final response =
-                      await request.login("http://10.0.2.2:8000/auth/login/", {
-                    // .login("http://127.0.0.1:8000/auth/login/", {
-                    'username': username,
-                    'password': password,
-                  });
+                    await request.login("http://10.0.2.2:8000/auth/login/", {
+                      'username': username,
+                      'password': password,
+                    });
 
                   if (request.loggedIn) {
                     String message = response['message'];
                     String uname = response['username'];
+                               
 
                     if (context.mounted) {
                       Navigator.pushReplacement(

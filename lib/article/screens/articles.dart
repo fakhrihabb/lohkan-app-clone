@@ -42,10 +42,11 @@ class _ArticleScreenState extends State<ArticleScreenAdmin> {
         });
       }
     } catch (e) {
-      print('Error picking image: $e');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to pick image: $e')),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to pick image: $e')),
+        );
+      }
     }
   }
 
@@ -68,6 +69,7 @@ class _ArticleScreenState extends State<ArticleScreenAdmin> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 TextField(
+                  controller: _titleController,
                   decoration: InputDecoration(
                     labelText: 'Title',
                     border: OutlineInputBorder(
@@ -77,6 +79,7 @@ class _ArticleScreenState extends State<ArticleScreenAdmin> {
                 ),
                 const SizedBox(height: 16),
                 TextField(
+                  controller: _descriptionController,
                   maxLines: 3,
                   decoration: InputDecoration(
                     labelText: 'Description',
@@ -142,7 +145,9 @@ class _ArticleScreenState extends State<ArticleScreenAdmin> {
           actions: [
             TextButton(
               onPressed: () {
-                Navigator.of(context).pop(); // Tutup dialog
+                if (mounted) {
+                  Navigator.of(context).pop(); // Tutup dialog
+                }
               },
               style: TextButton.styleFrom(
                 foregroundColor: Color(0xFF800000),
@@ -163,8 +168,8 @@ class _ArticleScreenState extends State<ArticleScreenAdmin> {
   }
 
 void _addArticle(BuildContext context) async {
-  final title = _titleController.text;
-  final description = _descriptionController.text;
+  String title = _titleController.text;
+  String description = _descriptionController.text;
 
   // Validasi input
   if (title.isEmpty || description.isEmpty) {
@@ -188,9 +193,11 @@ void _addArticle(BuildContext context) async {
       } else if (fileName.endsWith('.jpg') || fileName.endsWith('.jpeg')) {
         mimeType = 'image/jpeg';
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Unsupported image format')),
-        );
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Unsupported image format')),
+          );
+        }
         return;
       }
 
@@ -219,45 +226,49 @@ void _addArticle(BuildContext context) async {
 
       // Tangani response
       if (response.statusCode == 200 || response.statusCode == 201) {
-        // Refresh data atau panggil fetchArticles jika diperlukan
-        await fetchArticles(); // Pastikan metode ini ada untuk memuat ulang daftar artikel
-
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Article added successfully')),
-        );
-
-        // Reset state
+        if(context.mounted){  
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Article added successfully')),
+          );
+        }
+        // Bersihkan input
         _titleController.clear();
         _descriptionController.clear();
-        setState(() {
-          _imageFile = null;
-        });
+        _imageFile = null;
+        
+        if(context.mounted){
+          Navigator.of(context).pop(); // Tutup dialog
+        }
+         // Refresh data atau panggil fetchArticles jika diperlukan
+        await fetchArticles(); // Pastikan metode ini ada untuk memuat ulang daftar artikel
+        setState(() {}); 
 
-        // Navigasi ke halaman Articles Page
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (context) => ArticleScreenAdmin()), // Ganti dengan widget halaman Artikel Anda
-        );
       }
       else {
         // Tangani jika ada error dari server
         var responseBody = await response.stream.bytesToString();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to add article: ${response.reasonPhrase}, $responseBody')),
-        );
+        if(context.mounted){
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Failed to add article: ${response.reasonPhrase}, $responseBody')),
+          );
+        }
       }
     } else {
+      if(context.mounted){
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('No image selected')),
       );
+      }
     }
   } catch (e) {
-    print('Error adding article: $e');
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Error: $e')),
-    );
+    if (context.mounted){
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error: $e')),
+      );
+    }
   }
 }
+
 
 void _showEditArticleDialog(ArticleEntry article) {
   _titleController.text = article.fields.title;
@@ -315,12 +326,10 @@ void _showEditArticleDialog(ArticleEntry article) {
         actions: [
           TextButton(
             onPressed: () {
-              // Reset state
+              // Bersihkan input
               _titleController.clear();
               _descriptionController.clear();
-              setState(() {
-                _imageFile = null;
-              });
+              _imageFile = null;
 
               Navigator.of(context).pop(); // Tutup dialog
             },
@@ -370,25 +379,33 @@ void _showEditArticleDialog(ArticleEntry article) {
         var response = await request.send();
 
         if (response.statusCode == 200 || response.statusCode == 302) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Article updated successfully')),
-          );
-          Navigator.of(context).pop(); // Tutup dialog
-          setState(() {}); // Refresh tampilan
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Article updated successfully')),
+            );
+            Navigator.of(context).pop(); // Tutup dialog
+            setState(() {}); // Refresh tampilan
+          }
         } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Failed to update article. Status code: ${response.statusCode}')),
-          );
+          if (mounted) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Failed to update article. Status code: ${response.statusCode}')),
+            );
+          }
         }
       } catch (e) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error: $e')),
-        );
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('Error: $e')),
+          );
+        }
       }
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please fill all fields')),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Please fill all fields')),
+        );
+      }
     }
   }
 
@@ -400,27 +417,37 @@ void _showEditArticleDialog(ArticleEntry article) {
 
     if (response.statusCode == 204) {
       // 204 No Content berarti penghapusan sukses
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Article deleted successfully')),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Article deleted successfully')),
+        );
+      }
 
       // Refresh data (panggil fungsi fetch data)
       await fetchArticles(); // Pastikan ada metode ini untuk memuat ulang daftar artikel
 
-      setState(() {}); // Perbarui UI
+      if (mounted) {
+        setState(() {}); // Perbarui UI
+      }
     } else if (response.statusCode == 404) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Article not found')),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Article not found')),
+        );
+      }
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to delete article. Status code: ${response.statusCode}')),
-      );
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Failed to delete article. Status code: ${response.statusCode}')),
+        );
+      }
     }
   } catch (e) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Error: $e')),
-    );
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error: $e')),
+      );
+    }
   }
 }
 
@@ -534,7 +561,7 @@ void _showEditArticleDialog(ArticleEntry article) {
                                     child: Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                                       decoration: BoxDecoration(
-                                        color: Colors.black.withOpacity(0.5),
+                                        color: Colors.black.withAlpha((0.5 * 255).toInt()),
                                         borderRadius: const BorderRadius.only(
                                           bottomLeft: Radius.circular(16),
                                           bottomRight: Radius.circular(16),
@@ -690,8 +717,11 @@ void _showEditArticleDialog(ArticleEntry article) {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _showAddArticleDialog,
-        backgroundColor: Color(0xFF800000),
-        child: const Icon(Icons.add),
+        backgroundColor: Color(0xFF550000),
+        child: const Icon(
+          Icons.add,
+          color: Colors.white, // Atur warna ikon menjadi putih
+        ),
       ),
     );
   }

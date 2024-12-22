@@ -1,14 +1,12 @@
 import 'dart:convert';
 import 'dart:core';
-
 import 'package:flutter/material.dart';
-import 'package:lohkan_app/explore/screens/explore.dart';
 import 'package:pbp_django_auth/pbp_django_auth.dart';
 import 'package:provider/provider.dart';
 
 class EditFoodForm extends StatefulWidget {
   final String username;
-  final food;
+  final dynamic food;
   const EditFoodForm({super.key, required this.username, required this.food});
   @override
   State<EditFoodForm> createState() => _EditFoodFormState();
@@ -25,7 +23,6 @@ class _EditFoodFormState extends State<EditFoodForm> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _name = widget.food.fields.name;
     _description = widget.food.fields.description;
@@ -60,7 +57,7 @@ class _EditFoodFormState extends State<EditFoodForm> {
           icon: const Icon(Icons.arrow_back),
         ),
         titleSpacing: 0,
-        title: Container(
+        title: SizedBox(
           width: MediaQuery.of(context).size.width * 1,
           child: const Text(
             'Edit Food',
@@ -313,7 +310,6 @@ class _EditFoodFormState extends State<EditFoodForm> {
                       // Kirim ke Django dan tunggu respons
                       final response = await request.postJson(
                         "http://10.0.2.2:8000/explore/edit-food-flutter/${widget.food.pk}/",
-                        // "http://127.0.0.1:8000/explore/edit-food-flutter/${widget.food.pk}/",
                         jsonEncode(<String, String>{
                           'name': _name,
                           'description': _description,
