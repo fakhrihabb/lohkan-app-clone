@@ -55,6 +55,7 @@ class _HomePageState extends State<HomePage> {
       appBar: _currentIndex == 1
           ? null
           : AppBar(
+              automaticallyImplyLeading: false, 
               backgroundColor: Colors.white,
               elevation: 0,
               title: Row(
@@ -85,7 +86,7 @@ class _HomePageState extends State<HomePage> {
                   onPressed: () {
                     setState(() {
                       _showBucketList =
-                          true; // ini tolong diganti ke page nya ABHI ya (buat abhi)
+                          true; 
                     });
                   },
                 ),
@@ -404,6 +405,9 @@ class _RestaurantCard extends StatelessWidget {
                     alignment: Alignment.bottomRight,
                     child: TextButton(
                       onPressed: launchGoogleMaps,
+                      style: TextButton.styleFrom(
+                        foregroundColor: Color(0xFF550000), // Mengatur warna teks menjadi maroon
+                      ),
                       child: const Text('See Details →'),
                     ),
                   ),

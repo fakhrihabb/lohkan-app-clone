@@ -157,7 +157,7 @@ class _ArticleScreenState extends State<ArticleScreenAdmin> {
             ElevatedButton(
               onPressed: () => _addArticle(context),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue,
+                backgroundColor: Color(0xFF550000),
               ),
               child: const Text('Save'),
             ),
@@ -690,7 +690,7 @@ void _showEditArticleDialog(ArticleEntry article) {
                                                   _deleteArticle(article.pk);
                                                 },
                                                 style: ElevatedButton.styleFrom(
-                                                  backgroundColor: Colors.red,
+                                                  backgroundColor: Color(0xFF550000),
                                                   foregroundColor: Colors.white,
                                                 ),
                                                 child: const Text('Delete'),

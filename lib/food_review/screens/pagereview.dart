@@ -362,9 +362,10 @@ class PageFoodReviewState extends State<PageFoodReview> {
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(8),
                                   ),
-                                  backgroundColor: Colors.grey[200], // Warna background untuk chip yang tidak terpilih
+                                  backgroundColor: Colors.white, // Warna background untuk chip yang tidak terpilih
                                   selectedColor: Color(0xFF6D0000), // Warna untuk chip yang terpilih
                                   labelStyle: TextStyle(color: isSelected ? Colors.white : Colors.black), // Gaya teks
+                                  checkmarkColor: Colors.white, // Warna ceklis putih
                                 ),
                               );
                             },

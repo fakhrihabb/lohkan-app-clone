@@ -257,7 +257,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   return const Column(
                     children: [
                       Text(
-                        'Belum ada data makanan atau minuman pada lohkan',
+                        'There is no food or drink data in LohKan',
                         style: TextStyle(
                           fontSize: 12,
                           color: Colors.black,
@@ -270,7 +270,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   if (snapshot.data.length == 0) {
                     return Center(
                       child: Text(
-                        'Makanan atau minuman tidak ditemukan',
+                        'Food is not found',
                         style: TextStyle(
                           fontSize: 12,
                           color: Colors.black,
