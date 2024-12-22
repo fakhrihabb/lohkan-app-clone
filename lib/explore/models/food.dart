@@ -75,14 +75,14 @@ class Fields {
       };
 }
 
-enum Type { dr, ds, mc, sn }
+enum Type { DR, DS, MC, SN }
 
 final typeValues =
-    EnumValues({"DR": Type.dr, "DS": Type.ds, "MC": Type.mc, "SN": Type.sn});
+    EnumValues({"DR": Type.DR, "DS": Type.DS, "MC": Type.MC, "SN": Type.SN});
 
-enum Model { exploreFood }
+enum Model { EXPLORE_FOOD }
 
-final modelValues = EnumValues({"explore.food": Model.exploreFood});
+final modelValues = EnumValues({"explore.food": Model.EXPLORE_FOOD});
 
 class EnumValues<T> {
   Map<String, T> map;
