@@ -6,7 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:lohkan_app/article/screens/articles.dart';
 import 'package:lohkan_app/bucket_list/screens/bucket_list.dart';
 import 'package:lohkan_app/food_review/screens/pagereview.dart';
-import 'package:lohkan_app/article/screens/articles_user.dart'; 
+import 'package:lohkan_app/article/screens/articles_user.dart';
 import 'package:lohkan_app/ask_recipe/screens/ask_recipe_user.dart';
 import 'package:lohkan_app/ask_recipe/screens/ask_recipe_admin.dart';
 import 'package:lohkan_app/explore/screens/explore.dart';
@@ -23,25 +23,25 @@ class _HomePageState extends State<HomePage> {
   int _currentIndex = 0;
   bool _showBucketList = false;
 
-late List<Widget> _pages;
+  late List<Widget> _pages;
 
-@override
-void initState() {
-  super.initState();
-  _pages = [
-    const Center(child: Text('Home Page')), // Halaman Home
-    ExploreScreen(username: widget.username), // Halaman Explore
-    PageFoodReview(), // Halaman Food Review
-    widget.username == 'admin' 
-        ? AskRecipeScreenAdmin(username: widget.username) 
-        : AskRecipeScreenUser(username: widget.username), 
-    widget.username == 'admin' 
-        ? const ArticleScreenAdmin() 
-        : const ArticleScreenUser(), // Halaman Article dengan pengecekan username
-    const BucketListScreen(),
-  ];
-}
-  
+  @override
+  void initState() {
+    super.initState();
+    _pages = [
+      const Center(child: Text('Home Page')), // Halaman Home
+      ExploreScreen(username: widget.username), // Halaman Explore
+      PageFoodReview(), // Halaman Food Review
+      widget.username == 'admin'
+          ? AskRecipeScreenAdmin(username: widget.username)
+          : AskRecipeScreenUser(username: widget.username),
+      widget.username == 'admin'
+          ? const ArticleScreenAdmin()
+          : const ArticleScreenUser(), // Halaman Article dengan pengecekan username
+      const BucketListScreen(),
+    ];
+  }
+
   void _onTabTapped(int index) {
     setState(() {
       _currentIndex = index;
@@ -84,7 +84,8 @@ void initState() {
                   ),
                   onPressed: () {
                     setState(() {
-                      _showBucketList = true; // ini tolong diganti ke page nya ABHI ya (buat abhi)
+                      _showBucketList =
+                          true; // ini tolong diganti ke page nya ABHI ya (buat abhi)
                     });
                   },
                 ),
@@ -97,7 +98,7 @@ void initState() {
                     final request = context
                         .read<CookieRequest>(); // Ambil instance CookieRequest
                     final response = await request.logout(
-                        "http://127.0.0.1:8000/auth/logout/"); // Endpoint logout
+                        "http://marla-marlena-lohkan.pbp.cs.ui.ac.id/auth/logout/"); // Endpoint logout
 
                     if (context.mounted) {
                       // Pastikan context masih tersedia
@@ -132,10 +133,8 @@ void initState() {
               ],
             ),
       body: _showBucketList
-        ? const BucketListScreen() // Show Bucket List if active
-        : (_currentIndex == 0
-            ? _buildHomePage()
-            : _pages[_currentIndex]),
+          ? const BucketListScreen() // Show Bucket List if active
+          : (_currentIndex == 0 ? _buildHomePage() : _pages[_currentIndex]),
       bottomNavigationBar: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -196,7 +195,7 @@ void initState() {
             SizedBox(
               height: 200,
               child: PageView.builder(
-                physics: const BouncingScrollPhysics(), 
+                physics: const BouncingScrollPhysics(),
                 itemCount: sliderImages.length,
                 itemBuilder: (context, index) {
                   final image = sliderImages[index];
@@ -345,7 +344,8 @@ class _RestaurantCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     void launchGoogleMaps() async {
-      final Uri googleMapsUrl = Uri.parse('https://www.google.com/maps?q=$latitude,$longitude');
+      final Uri googleMapsUrl =
+          Uri.parse('https://www.google.com/maps?q=$latitude,$longitude');
       if (await canLaunchUrl(googleMapsUrl)) {
         await launchUrl(googleMapsUrl);
       } else {

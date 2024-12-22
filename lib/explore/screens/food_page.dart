@@ -182,7 +182,7 @@ class _FoodPageState extends State<FoodPage> {
                     if (bookmarkFormKey.currentState!.validate()) {
                       try {
                         final response = await request.post(
-                          'http://127.0.0.1:8000/explore/add-to-bucket-list/$foodId/$selectedId/',
+                          'http://marla-marlena-lohkan.pbp.cs.ui.ac.id/explore/add-to-bucket-list/$foodId/$selectedId/',
                           jsonEncode({
                             'name': selectedValue,
                           }),
