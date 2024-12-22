@@ -116,18 +116,18 @@ class _LoginPageState extends State<LoginPage> {
                 onPressed: () async {
                   String username = _usernameController.text;
                   String password = _passwordController.text;
-            
+
                   // Proses login
-                  final response =
-                    await request.login("http://marla-marlena-lohkan.pbp.cs.ui.ac.id/auth/login/", {
-                      'username': username,
-                      'password': password,
-                    });
+                  final response = await request.login(
+                      "http://marla-marlena-lohkan.pbp.cs.ui.ac.id/auth/login/",
+                      {
+                        'username': username,
+                        'password': password,
+                      });
 
                   if (request.loggedIn) {
                     String message = response['message'];
                     String uname = response['username'];
-                               
 
                     if (context.mounted) {
                       Navigator.pushReplacement(

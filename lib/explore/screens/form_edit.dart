@@ -270,7 +270,8 @@ class _EditFoodFormState extends State<EditFoodForm> {
               child: DropdownMenu(
                 initialSelection: widget.food.fields.type
                     .toString()
-                    .replaceFirst('Type.', ''),
+                    .replaceFirst('Type.', '')
+                    .toUpperCase(),
                 inputDecorationTheme: InputDecorationTheme(
                   enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(5),

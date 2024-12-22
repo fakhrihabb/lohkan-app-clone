@@ -46,11 +46,12 @@ class _FoodPageState extends State<FoodPage> {
     String? selectedId;
 
     Future<List<BucketListEntry>> fetchBucketList(CookieRequest request) async {
-      final response = await request.get('http://marla-marlena-lohkan.pbp.cs.ui.ac.id/bucket-list/json/');
-      
+      final response =
+          await request.get('http://10.0.2.2:8000/bucket-list/json/');
+
       // Melakukan decode response menjadi bentuk json
       var data = response;
-      
+
       // Melakukan konversi data json menjadi object BucketListEntry
       List<BucketListEntry> listBucketEntry = [];
       for (var d in data) {
@@ -112,13 +113,13 @@ class _FoodPageState extends State<FoodPage> {
                         ),
                       );
                     }
-                    
+
                     if (snapshot.hasError) {
                       return const Text('Error loading bucket lists');
                     }
 
                     final bucketLists = snapshot.data ?? [];
-                    
+
                     return Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       decoration: BoxDecoration(
@@ -142,7 +143,9 @@ class _FoodPageState extends State<FoodPage> {
                         ),
                         hint: const Text(
                           'Select a bucket list', // Placeholder text
-                          style: TextStyle(color: Color(0xFFB3B3B3)), // Optional: Style for the placeholder
+                          style: TextStyle(
+                              color: Color(
+                                  0xFFB3B3B3)), // Optional: Style for the placeholder
                         ),
                         items: bucketLists.map((BucketListEntry bucket) {
                           return DropdownMenuItem<String>(
@@ -166,7 +169,8 @@ class _FoodPageState extends State<FoodPage> {
                           return null;
                         },
                         dropdownColor: Colors.white,
-                        icon: const Icon(Icons.arrow_drop_down, color: Color(0xFF550000)),
+                        icon: const Icon(Icons.arrow_drop_down,
+                            color: Color(0xFF550000)),
                       ),
                     );
                   },
@@ -183,12 +187,13 @@ class _FoodPageState extends State<FoodPage> {
                             'name': selectedValue,
                           }),
                         );
-                        
+
                         if (context.mounted) {
                           if (response['success']) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content: Text("Collection successfully updated!"),
+                                content:
+                                    Text("Collection successfully updated!"),
                               ),
                             );
                             Navigator.pop(context);
@@ -196,7 +201,8 @@ class _FoodPageState extends State<FoodPage> {
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text(response['message'] ?? "There seems to be an issue, please try again."),
+                                content: Text(response['message'] ??
+                                    "There seems to be an issue, please try again."),
                               ),
                             );
                           }
@@ -238,18 +244,18 @@ class _FoodPageState extends State<FoodPage> {
   @override
   Widget build(BuildContext context) {
     final request = context.watch<CookieRequest>();
-    var foodType = 'Type.MC';
+    var foodType = 'Type.mc';
     var typeColor = Colors.green.shade400;
-    if (widget.food.fields.type.toString() == 'Type.MC') {
+    if (widget.food.fields.type.toString() == 'Type.mc') {
       foodType = 'Main Course';
       typeColor = Colors.green.shade300;
-    } else if (widget.food.fields.type.toString() == 'Type.DS') {
+    } else if (widget.food.fields.type.toString() == 'Type.ds') {
       foodType = 'Dessert';
       typeColor = Colors.yellow.shade300;
-    } else if (widget.food.fields.type.toString() == 'Type.DR') {
+    } else if (widget.food.fields.type.toString() == 'Type.dr') {
       foodType = 'Drinks';
       typeColor = Colors.pink.shade300;
-    } else if (widget.food.fields.type.toString() == 'Type.SN') {
+    } else if (widget.food.fields.type.toString() == 'Type.sn') {
       foodType = 'Snacks';
       typeColor = Colors.red.shade300;
     }
@@ -319,7 +325,7 @@ class _FoodPageState extends State<FoodPage> {
                           );
                           if (confirmDelete) {
                             final response = await request.postJson(
-                              "http://marla-marlena-lohkan.pbp.cs.ui.ac.id/explore/delete-food-flutter/${widget.food.pk}/",
+                              "http://10.0.2.2:8000/explore/delete-food-flutter/${widget.food.pk}/",
                               jsonEncode(
                                 <String, String>{
                                   'delete': 'yes',
@@ -463,9 +469,7 @@ class _FoodPageState extends State<FoodPage> {
             children: [
               Expanded(
                 child: InkWell(
-                  onTap: () => {
-                    _showBookmarkSheet(context, widget.food.pk)
-                  },
+                  onTap: () => {_showBookmarkSheet(context, widget.food.pk)},
                   child: Container(
                     decoration: BoxDecoration(
                         color: Color(_bookMarkColor),

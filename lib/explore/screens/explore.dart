@@ -29,6 +29,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         setState(() {
           _selectedFilter =
               _selectedFilter == type ? '' : type; // Toggle filter
+          print(_selectedFilter);
         });
       },
       child: _buildFilterButtonText(type, _selectedFilter),
@@ -36,7 +37,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   }
 
   Widget _buildFilterButtonText(String type, String selected) {
-    if (type == 'Type.MC') {
+    if (type == 'Type.mc') {
       String text = 'Main Course';
       if (selected == type) {
         return Text(
@@ -55,7 +56,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
         );
       }
-    } else if (type == 'Type.DS') {
+    } else if (type == 'Type.ds') {
       String text0 = 'Dessert';
       if (selected == type) {
         return Text(
@@ -74,7 +75,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
           ),
         );
       }
-    } else if (type == 'Type.DR') {
+    } else if (type == 'Type.dr') {
       String text1 = 'Drinks';
       if (selected == type) {
         return Text(
@@ -119,7 +120,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
   Widget build(BuildContext context) {
     final request = context.watch<CookieRequest>();
     Future<List<Food>> fetchFood(CookieRequest request) async {
-      final response = await request.get('http://marla-marlena-lohkan.pbp.cs.ui.ac.id/explore/json/');
+      final response = await request
+          .get('http://marla-marlena-lohkan.pbp.cs.ui.ac.id/explore/json/');
 
       // Melakukan decode response menjadi bentuk json
       var data = response;
@@ -232,13 +234,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
             child: ListView(
               scrollDirection: Axis.horizontal,
               children: [
-                _buildFilterButton('Type.MC'),
+                _buildFilterButton('Type.mc'),
                 const SizedBox(width: 10),
-                _buildFilterButton('Type.DS'),
+                _buildFilterButton('Type.ds'),
                 const SizedBox(width: 10),
-                _buildFilterButton('Type.DR'),
+                _buildFilterButton('Type.dr'),
                 const SizedBox(width: 10),
-                _buildFilterButton('Type.SN'),
+                _buildFilterButton('Type.sn'),
                 const SizedBox(width: 10),
               ],
             ),
