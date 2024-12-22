@@ -317,7 +317,7 @@ class _EditFoodFormState extends State<EditFoodForm> {
                           'min_price': _minPrice.toString(),
                           'max_price': _maxPrice.toString(),
                           'image_link': _imageUrl,
-                          'type': _type,
+                          'type': _type.toUpperCase(),
                         }),
                       );
                       if (context.mounted) {
